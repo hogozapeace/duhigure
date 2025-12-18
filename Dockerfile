@@ -1,7 +1,20 @@
-FROM node:22-alpine
+# Use Node.js official image
+FROM node:22
+
+# Set working directory
 WORKDIR /app
-COPY package.json .
+
+# Copy package.json and package-lock.json first
+COPY package*.json ./
+
+# Install dependencies inside the container
 RUN npm install
+
+# Copy app source code
 COPY . .
-EXPOSE 80
+
+# Expose port (if needed)
+EXPOSE 3000
+
+# Start the app
 CMD ["npm", "start"]

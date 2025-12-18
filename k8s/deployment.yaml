@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: duhigure
-          image: duhigure:latest
+          image: duhigure:prod
           imagePullPolicy: Never
           ports:
             - containerPort: 8080
